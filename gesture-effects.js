@@ -79,18 +79,26 @@
     ctx.globalAlpha=1;
   }
   draw();
-  const extended = (lm, tip, pip) => Math.hypot(lm[tip].x-lm[0].x,lm[tip].y-lm[0].y) > Math.hypot(lm[pip].x-lm[0].x,lm[pip].y-lm[0].y)*1.16;
+  const extended = (lm, tip, pip) => {
+    const tipDist=Math.hypot(lm[tip].x-lm[0].x,lm[tip].y-lm[0].y);
+    const pipDist=Math.hypot(lm[pip].x-lm[0].x,lm[pip].y-lm[0].y);
+    return tipDist>pipDist*1.08 || lm[tip].y<lm[pip].y-.035;
+  };
   function classify(lm) {
     const i=extended(lm,8,6), m=extended(lm,12,10), r=extended(lm,16,14), p=extended(lm,20,18);
-    const thumbUp=lm[4].y<lm[3].y-.035 && Math.abs(lm[4].x-lm[2].x)>.05;
+    const thumbUp=lm[4].y<lm[3].y-.025 && Math.abs(lm[4].x-lm[2].x)>.04;
+    const thumbOut=Math.hypot(lm[4].x-lm[2].x,lm[4].y-lm[2].y)>.13;
+    const shaka=thumbOut && p && !i && !m && !r;
     if(thumbUp&&!i&&!m&&!r&&!p) return 'thumb';
     if(i&&m&&!r&&!p) return 'peace';
     if(i&&!m&&!r&&!p) return 'point';
-    if(i&&m&&r&&!p) return 'three';
+    if((i&&m&&r&&!p)||shaka) return 'three';
     return 'other';
   }
   window.__christmasGesture = (lm) => {
     const kind=classify(lm), now=performance.now();
+    const names={peace:'✌️ 剪刀手',thumb:'👍 大拇指',point:'☝️ 指尖粒子',three:'🤙 三指手势',other:'已看到手掌'};
+    status.textContent='手势识别中 · '+names[kind];
     if(kind==='point') {
       const x=(1-lm[8].x)*width, y=lm[8].y*height;
       for(let j=0;j<3;j++) sparks.push({x:x+(Math.random()-.5)*12,y:y+(Math.random()-.5)*12,vx:(Math.random()-.5)*.7,vy:.6+Math.random()*1.5,life:.7,color:'#ffe7a5',size:1.3+Math.random()*1.4});
