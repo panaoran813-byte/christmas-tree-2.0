@@ -3,7 +3,8 @@
   css.textContent = `
     #christmas-fx { position:fixed; inset:0; width:100%; height:100%; z-index:30; pointer-events:none; }
     #christmas-fx-label { position:fixed; z-index:31; top:18%; left:50%; transform:translateX(-50%); padding:8px 16px; border:1px solid rgba(238,207,139,.42); border-radius:24px; background:rgba(8,18,25,.68); color:#f4dfac; font:12px/1.2 system-ui,sans-serif; letter-spacing:.12em; opacity:0; transition:opacity .18s; pointer-events:none; backdrop-filter:blur(8px); }
-    #christmas-fx-label.show { opacity:1; }\n    #christmas-gesture-status { position:fixed; z-index:32; right:14px; bottom:14px; padding:6px 10px; border:1px solid rgba(238,207,139,.28); border-radius:18px; background:rgba(8,18,25,.62); color:rgba(244,223,172,.85); font:10px/1.2 system-ui,sans-serif; letter-spacing:.04em; pointer-events:none; }
+    #christmas-fx-label.show { opacity:1; }
+    #christmas-gesture-status { position:fixed; z-index:32; right:14px; bottom:14px; padding:6px 10px; border:1px solid rgba(238,207,139,.28); border-radius:18px; background:rgba(8,18,25,.62); color:rgba(244,223,172,.85); font:10px/1.2 system-ui,sans-serif; letter-spacing:.04em; pointer-events:none; }
     @keyframes christmas-rainbow { from { filter:hue-rotate(0deg) saturate(1.45); } to { filter:hue-rotate(360deg) saturate(1.45); } }
     #root canvas.christmas-rainbow { animation:christmas-rainbow 4s linear infinite; }
   `;
@@ -12,7 +13,8 @@
   canvas.id = 'christmas-fx';
   const label = document.createElement('div');
   label.id = 'christmas-fx-label';
-  const status = document.createElement('div'); status.id = 'christmas-gesture-status'; status.textContent = '手势识别等待中';\n  document.body.append(canvas, label, status);
+  const status = document.createElement('div'); status.id = 'christmas-gesture-status'; status.textContent = '手势识别等待中';
+  document.body.append(canvas, label, status);
   const ctx = canvas.getContext('2d');
   let dpr = 1, width = 0, height = 0;
   function resize() {
