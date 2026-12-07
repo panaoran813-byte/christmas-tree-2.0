@@ -1,5 +1,9 @@
 # 璀璨圣诞树 · Merry Christmas
 
+## 在线体验
+
+[打开圣诞树 2.0 页面](https://panaoran813-byte.github.io/christmas-tree-2.0/)
+
 一个可在浏览器中体验的 3D 圣诞树互动页面，支持手势控制、照片轮播、音乐和飘雪。
 
 ## 在线体验
