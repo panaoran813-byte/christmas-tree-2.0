@@ -33,9 +33,9 @@
       button.textContent='正在打包 HTML…';
       const root=new URL('./',location.href).href;
       const [bundle,style,gesture]=await Promise.all([
-        fetch('./assets/index-gestures-v2.js').then(r=>{if(!r.ok)throw Error('读取网页脚本失败');return r.text()}),
+        fetch('./assets/index-gestures-v2.js?v=20261214').then(r=>{if(!r.ok)throw Error('读取网页脚本失败');return r.text()}),
         fetch('./assets/index-BeE7YxDE.css').then(r=>{if(!r.ok)throw Error('读取网页样式失败');return r.text()}),
-        fetch('./gesture-effects-v5.js').then(r=>{if(!r.ok)throw Error('读取手势效果失败');return r.text()})
+        fetch('./gesture-effects-v5.js?v=20261214').then(r=>{if(!r.ok)throw Error('读取手势效果失败');return r.text()})
       ]);
       let app=bundle;
       const begin=app.indexOf('tB().then(async fe=>{'),finish=app.indexOf('}),()=>{j=!1',begin);
